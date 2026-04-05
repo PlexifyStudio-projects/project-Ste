@@ -1,0 +1,135 @@
+@use 'variables' as *;
+
+// ============================================================
+// MIXINS — Reusable patterns
+// ============================================================
+
+// --- Responsive Breakpoints ---
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  } @else if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+// --- Flexbox ---
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// --- Grid ---
+@mixin grid($columns: 1, $gap: $spacing-lg) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+// --- Container ---
+@mixin container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+// --- Typography ---
+@mixin heading($size: $font-size-3xl) {
+  font-family: $font-heading;
+  font-size: $size;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-white;
+}
+
+@mixin body-text($size: $font-size-base) {
+  font-family: $font-primary;
+  font-size: $size;
+  line-height: $line-height-normal;
+  color: $color-gray-400;
+}
+
+// --- Visual effects ---
+@mixin glass-effect {
+  background: rgba($color-dark-medium, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($color-white, 0.08);
+}
+
+@mixin gradient-text {
+  background: $gradient-primary;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin hover-lift {
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin glow-border($color: $color-primary) {
+  border: 1px solid rgba($color, 0.3);
+  box-shadow: 0 0 20px rgba($color, 0.1);
+}
+
+// --- Buttons ---
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-xl;
+  font-family: $font-primary;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  text-decoration: none;
+  border: none;
+  border-radius: $border-radius-lg;
+  cursor: pointer;
+  transition: all $transition-base;
+}
+
+// --- Section ---
+@mixin section-padding {
+  padding-block: $spacing-5xl;
+
+  @include respond-to(md) {
+    padding-block: $spacing-5xl;
+  }
+}
+
+// --- Animations ---
+@mixin fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity $transition-slow, transform $transition-slow;
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

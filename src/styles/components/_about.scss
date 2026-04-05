@@ -1,0 +1,379 @@
+@use '../abstracts' as *;
+
+.about {
+  position: relative;
+  background: linear-gradient(180deg, rgba($color-dark, 0) 0%, rgba($color-dark, 0.4) 8%, rgba($color-dark, 0.7) 18%, rgba($color-dark, 0.9) 30%, $color-dark 45%);
+  z-index: 2;
+
+  &__animate { opacity: 0; transform: translateY(25px); }
+
+  &__intro { @include container; max-width: 1000px; padding: $spacing-4xl $spacing-lg $spacing-xl; text-align: center; }
+  &__label { display: block; font-family: $font-mono; font-size: $font-size-xs; color: $color-primary-light; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: $spacing-sm; }
+  &__title { font-family: $font-heading; font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: $font-weight-extrabold; line-height: 1.15; color: $color-white; letter-spacing: -0.02em; margin-bottom: $spacing-sm; }
+  &__word { display: inline-block; will-change: transform;
+    &--accent { color: transparent; background: linear-gradient(135deg, $color-primary-light, $color-accent); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  }
+
+  &__section { @include container; max-width: 1100px; padding: $spacing-2xl $spacing-lg;
+    &--certs { padding: $spacing-lg; }
+  }
+  &__two-col { display: grid; gap: $spacing-xl; text-align: center; @include respond-to(md) { grid-template-columns: 1fr 1fr; text-align: left; } }
+  &__col p { font-size: $font-size-sm; color: $color-gray-400; line-height: $line-height-relaxed; }
+  &__col-label { display: inline-block; font-family: $font-heading; font-size: $font-size-base; font-weight: $font-weight-bold; color: $color-white; margin-bottom: $spacing-sm; padding-bottom: $spacing-xs; border-bottom: 2px solid $color-primary; }
+  &__stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: $spacing-lg; text-align: center; @include respond-to(sm) { grid-template-columns: repeat(3, 1fr); } @include respond-to(md) { grid-template-columns: repeat(6, 1fr); } }
+  &__stat { padding: $spacing-md 0; }
+  &__stat-n { display: block; font-family: $font-heading; font-size: $font-size-2xl; font-weight: $font-weight-black; color: $color-white; line-height: 1; margin-bottom: 4px; @include respond-to(md) { font-size: $font-size-3xl; } }
+  &__stat-l { font-family: $font-mono; font-size: 0.65rem; color: $color-gray-500; }
+  &__certs { display: flex; flex-wrap: wrap; gap: $spacing-xs; margin-top: $spacing-md; justify-content: center; }
+  &__cert { font-family: $font-mono; font-size: $font-size-xs; color: $color-primary-light; padding: 5px 14px; border: 1px solid rgba($color-primary, 0.2); border-radius: 4px; transition: all 0.3s;
+    &:hover { background: rgba($color-primary, 0.08); border-color: rgba($color-primary, 0.4); }
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // FULLSCREEN SERVICE SLIDER
+  // ═══════════════════════════════════════════════════════════
+  &__slider {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: $color-dark;
+  }
+
+  // ── Dots navigation ───────────────────────────────────────
+  &__slider-dots {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 20;
+
+    @include respond-to(md) {
+      right: 28px;
+      gap: 12px;
+    }
+  }
+
+  &__slider-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover { border-color: var(--dot-color); transform: scale(1.4); }
+
+    &--active {
+      background: var(--dot-color);
+      border-color: var(--dot-color);
+      box-shadow: 0 0 12px var(--dot-color), 0 0 24px rgba(0,0,0,0.3);
+      transform: scale(1.5);
+      width: 8px; height: 20px;
+      border-radius: 4px;
+    }
+  }
+
+  // ── Counter ───────────────────────────────────────────────
+  &__slider-counter {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    z-index: 20;
+    font-family: $font-heading;
+    mix-blend-mode: difference;
+
+    @include respond-to(md) {
+      bottom: 30px; left: 50px;
+    }
+  }
+
+  &__slider-current { font-size: 1.8rem; font-weight: $font-weight-black; color: #fff; line-height: 1; @include respond-to(md) { font-size: 2.5rem; } }
+  &__slider-sep { font-size: $font-size-xl; color: rgba(255,255,255,0.2); font-weight: $font-weight-light; margin: 0 2px; }
+  &__slider-total { font-size: $font-size-base; color: rgba(255,255,255,0.35); }
+
+  // ── Individual slide ──────────────────────────────────────
+  &__srv-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-lg $spacing-md;
+    gap: $spacing-md;
+    flex-direction: column;
+
+    @include respond-to(md) {
+      padding: $spacing-xl;
+      gap: $spacing-xl;
+    }
+
+    @include respond-to(lg) {
+      padding: 0 100px;
+      gap: $spacing-4xl;
+      flex-direction: row;
+    }
+  }
+
+  // ── Background number ─────────────────────────────────────
+  &__srv-bg-num {
+    position: absolute;
+    right: 6%;
+    bottom: 0;
+    font-family: $font-heading;
+    font-size: clamp(8rem, 25vw, 35rem);
+    font-weight: $font-weight-black;
+    color: rgba(255,255,255, 0.012);
+    line-height: 0.7;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.08em;
+  }
+
+  // ── Content ───────────────────────────────────────────────
+  &__srv-content {
+    flex: none;
+    max-width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+
+    @include respond-to(lg) {
+      flex: 0 0 45%;
+      max-width: 520px;
+      text-align: left;
+    }
+  }
+
+  &__srv-num {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.25em;
+    padding: 5px 14px;
+    border: 1.5px solid;
+    border-radius: 4px;
+    position: relative;
+
+    // Glow behind
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 6px;
+      opacity: 0.15;
+      background: currentColor;
+      filter: blur(8px);
+      z-index: -1;
+    }
+  }
+
+  &__srv-subtitle {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: $spacing-sm 0 $spacing-2xs;
+
+    @include respond-to(md) {
+      font-size: 0.65rem;
+      margin: $spacing-md 0 $spacing-2xs;
+    }
+  }
+
+  &__srv-slide h3 {
+    font-family: $font-heading;
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+    font-weight: $font-weight-black;
+    color: $color-white;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: $spacing-sm;
+    text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+
+    @include respond-to(md) {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: $spacing-md;
+    }
+
+    @include respond-to(lg) {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+  }
+
+  &__srv-slide p {
+    font-size: $font-size-xs;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+    margin: 0 auto $spacing-md;
+    max-width: 400px;
+
+    @include respond-to(md) {
+      font-size: $font-size-sm;
+      line-height: 1.65;
+      margin-bottom: $spacing-lg;
+    }
+
+    @include respond-to(lg) {
+      font-size: $font-size-base;
+      margin: 0 0 $spacing-lg;
+    }
+  }
+
+  &__srv-detail {
+    display: inline-flex;
+    align-items: center;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: rgba(255,255,255,0.4);
+    padding: 10px 20px 10px 18px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(6px);
+    background: rgba(255,255,255,0.015);
+    position: relative;
+    transition: all 0.4s;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 15%; bottom: 15%;
+      width: 3px;
+      background: var(--accent, $color-primary);
+      border-radius: 0 3px 3px 0;
+      box-shadow: 0 0 8px var(--accent, $color-primary);
+    }
+
+    &:hover {
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+    }
+  }
+
+  // ── Visual / Image ────────────────────────────────────────
+  &__srv-visual {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 28vh;
+    max-height: 220px;
+    border-radius: 18px;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+
+    @include respond-to(sm) {
+      height: 32vh;
+      max-height: 280px;
+      border-radius: 22px;
+    }
+
+    @include respond-to(md) {
+      height: 45vh;
+      max-height: 400px;
+      border-radius: 28px;
+    }
+
+    @include respond-to(lg) {
+      flex: 0 0 45%;
+      width: auto;
+      height: 60vh;
+      max-height: 550px;
+    }
+  }
+
+  &__srv-img-glow {
+    position: absolute;
+    inset: -60px;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    transition: opacity 0.5s;
+
+    .about__srv-visual:hover & { opacity: 0.6; }
+  }
+
+  &__srv-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+    position: relative;
+    z-index: 1;
+    filter: brightness(0.88) saturate(1.1) contrast(1.05);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  &__srv-visual:hover img {
+    transform: scale(1.03) translateY(-4px);
+    filter: brightness(0.95) saturate(1.15) contrast(1.05);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  &__srv-img-border {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid rgba(255,255,255,0.04);
+    z-index: 2;
+    pointer-events: none;
+    transition: all 0.6s;
+
+    // Corner accent dots
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border-accent, rgba(255,255,255,0.1));
+      transition: all 0.4s;
+    }
+    &::before { top: 16px; right: 16px; }
+    &::after { bottom: 16px; left: 16px; }
+
+    .about__srv-visual:hover & {
+      border-color: rgba(255,255,255,0.08);
+      &::before, &::after {
+        background: var(--border-accent, $color-primary);
+        box-shadow: 0 0 8px var(--border-accent, $color-primary);
+        transform: scale(1.5);
+      }
+    }
+  }
+
+  &__srv-img-num {
+    position: absolute;
+    bottom: 28px; left: 28px;
+    font-family: $font-heading;
+    font-size: 2.2rem;
+    font-weight: $font-weight-black;
+    color: rgba(255,255,255,0.25);
+    z-index: 3;
+    padding: 8px 18px;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(20px);
+    border-radius: 14px;
+    letter-spacing: -0.03em;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.5s;
+
+    .about__srv-visual:hover & {
+      color: rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.4);
+      border-color: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+  }
+}

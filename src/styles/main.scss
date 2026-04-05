@@ -1,0 +1,43 @@
+// ============================================================
+// MAIN STYLESHEET — Entry point
+// ============================================================
+
+// --- Base ---
+@use 'base/typography';
+@use 'base/reset';
+
+// --- Components ---
+@use 'components/header';
+@use 'components/hero';
+@use 'components/about';
+@use 'components/services';
+@use 'components/portfolio';
+@use 'components/contact';
+@use 'components/footer';
+@use 'components/lab';
+@use 'components/hscroll';
+
+// Dark zone: wraps eq DNA + Contact + Footer
+.dark-zone {
+  position: relative;
+  background: #0a0a08;
+  overflow: hidden;
+
+  .lab__eq-three {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    // Fade out at the very bottom
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+
+    canvas, > div { display: block; width: 100% !important; height: 100% !important; }
+
+    // Ensure visibility on all screen sizes — slightly reduce opacity on small screens
+    // so DNA helix doesn't overwhelm content that's now full-width
+    opacity: 0.6;
+
+    @media (min-width: 768px) { opacity: 1; }
+  }
+}

@@ -1,0 +1,130 @@
+@use 'abstracts' as *;
+
+// ============================================================
+// SERVICES — Services / features section
+// ============================================================
+
+.services {
+  @include section-padding;
+  position: relative;
+  background: $color-dark-light;
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-4xl;
+  }
+
+  &__label {
+    display: inline-block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: $spacing-md;
+  }
+
+  &__title {
+    @include heading($font-size-3xl);
+
+    @include respond-to(md) {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  &__title-accent {
+    @include gradient-text;
+  }
+
+  &__subtitle {
+    @include body-text;
+    max-width: 600px;
+    margin-inline: auto;
+    margin-top: $spacing-md;
+  }
+
+  &__grid {
+    display: grid;
+    gap: $spacing-lg;
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    @include glass-effect;
+    border-radius: $border-radius-xl;
+    padding: $spacing-2xl;
+    @include hover-lift;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: $gradient-primary;
+      opacity: 0;
+      transition: opacity $transition-base;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
+  &__card-icon {
+    width: 56px;
+    height: 56px;
+    @include flex-center;
+    background: rgba($color-primary, 0.1);
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-lg;
+    font-size: $font-size-xl;
+    color: $color-primary-light;
+    transition: all $transition-base;
+
+    .services__card:hover & {
+      background: $gradient-primary;
+      color: $color-white;
+      transform: scale(1.1);
+    }
+  }
+
+  &__card-title {
+    @include heading($font-size-lg);
+    margin-bottom: $spacing-sm;
+  }
+
+  &__card-description {
+    @include body-text($font-size-sm);
+    line-height: $line-height-relaxed;
+  }
+
+  &__card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    margin-top: $spacing-lg;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-light;
+    transition: gap $transition-base;
+
+    &:hover {
+      gap: $spacing-sm;
+    }
+  }
+}

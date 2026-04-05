@@ -1,0 +1,872 @@
+@use '../abstracts' as *;
+
+$lab-bg: #f0ede8;
+$lab-dark: #1a1715;
+$lab-muted: #7a7570;
+$lab-border: rgba(0, 0, 0, 0.07);
+$lab-accent: #B45309;
+$lab-accent-lt: #D97706;
+
+.lab {
+  position: relative;
+  background: $lab-bg;
+  color: $lab-dark;
+  z-index: 2;
+  overflow: hidden;
+
+  &__reveal { opacity: 0; transform: translateY(30px); }
+
+  // ── Floating orbs ─────────────────────────────────────────
+  &__orbs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  &__orb {
+    position: absolute; border-radius: 50%; will-change: transform; filter: blur(80px);
+    &--1 { width: 400px; height: 400px; background: rgba($lab-accent, 0.06); top: 10%; right: -5%; }
+    &--2 { width: 300px; height: 300px; background: rgba($color-secondary, 0.04); bottom: 20%; left: -3%; }
+    &--3 { width: 250px; height: 250px; background: rgba($lab-accent-lt, 0.05); top: 50%; left: 40%; }
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // OPENING
+  // ═══════════════════════════════════════════════════════════
+  &__opening {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: $spacing-3xl $spacing-md;
+
+    @include respond-to(sm) { padding: $spacing-4xl $spacing-xl; }
+    @include respond-to(md) { padding: $spacing-5xl 10%; justify-content: flex-start; }
+  }
+
+  &__opening-inner {
+    max-width: 100%;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 0 $spacing-sm;
+
+    @include respond-to(md) {
+      text-align: left;
+      max-width: 600px;
+      padding: 0;
+    }
+  }
+
+  // Globe — behind text on mobile, right side on desktop
+  &__molecule {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 80%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.3;
+
+    @include respond-to(md) {
+      top: 5%;
+      right: 2%;
+      left: auto;
+      transform: none;
+      width: 48%;
+      height: 90%;
+      z-index: 1;
+      opacity: 1;
+    }
+  }
+
+  &__globe-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: auto;
+  }
+
+  &__globe-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  &__globe-label {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 6px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    animation: lab-label-float 5s ease-in-out infinite;
+
+    &--2 { animation-delay: -1.8s; animation-duration: 4.5s; }
+    &--3 { animation-delay: -3.2s; animation-duration: 5.5s; }
+  }
+
+  &__globe-label-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__globe-label-amount {
+    font-family: $font-heading;
+    font-size: 0.8rem;
+    font-weight: $font-weight-bold;
+    color: $lab-dark;
+  }
+
+  &__globe-label-unit {
+    font-family: $font-mono;
+    font-size: 0.6rem;
+    color: $lab-muted;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  @keyframes lab-label-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  &__tag {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $lab-accent;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    margin-bottom: $spacing-lg;
+    position: relative;
+    padding-left: 24px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 14px; height: 1px;
+      background: $lab-accent;
+    }
+  }
+
+  &__hero-title {
+    font-family: $font-heading;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: $font-weight-black;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: $lab-dark;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__hero-accent {
+    color: transparent;
+    background: linear-gradient(135deg, $lab-accent, $lab-accent-lt, #F59E0B);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+
+    &::after {
+      content: 'cobra vida.';
+      position: absolute; left: 0; top: 0;
+      background: linear-gradient(135deg, $lab-accent, $lab-accent-lt);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: blur(20px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+  }
+
+  &__hero-desc {
+    font-size: clamp(0.95rem, 2.5vw, $font-size-md);
+    color: $lab-muted;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: $spacing-2xl;
+    margin-inline: auto;
+
+    @include respond-to(md) {
+      font-size: $font-size-lg;
+      margin-inline: 0;
+    }
+  }
+
+  // Mini stats
+  &__mini-stats {
+    display: flex; gap: $spacing-lg; flex-wrap: wrap;
+    justify-content: center;
+
+    @include respond-to(md) { gap: $spacing-2xl; justify-content: flex-start; }
+  }
+
+  &__mini-stat {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $lab-muted;
+    letter-spacing: 0.03em;
+
+    span {
+      display: block;
+      font-family: $font-heading;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-black;
+      color: $lab-dark;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 2px;
+
+      @include respond-to(md) { font-size: $font-size-2xl; }
+    }
+  }
+
+  // Vertical decorative line
+  &__v-line {
+    position: absolute;
+    right: 8%;
+    top: 10%;
+    width: 1px;
+    height: 80%;
+    background: linear-gradient(180deg, transparent, $lab-border, transparent);
+    display: none;
+    @include respond-to(lg) { display: block; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: -3px;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: $lab-accent;
+      box-shadow: 0 0 10px rgba($lab-accent, 0.4);
+      animation: lab-dot-float 4s ease-in-out infinite;
+    }
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // SHOWCASE — cinematic scroll-driven space explorer
+  // ═══════════════════════════════════════════════════════════
+  &__showcase {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 $spacing-md;
+    overflow: hidden;
+
+    @include respond-to(md) { padding: 0 6%; }
+  }
+
+  // ── Side navigation ──
+  &__showcase-nav {
+    position: absolute;
+    top: auto;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    z-index: 10;
+
+    @include respond-to(lg) {
+      left: 2.5%;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      flex-direction: column;
+      gap: 32px;
+    }
+  }
+
+  &__showcase-nav-dot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: default;
+  }
+
+  &__showcase-nav-num {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: $font-weight-bold;
+    color: $lab-accent;
+    letter-spacing: 0.05em;
+    min-width: 22px;
+  }
+
+  &__showcase-nav-label {
+    font-family: $font-mono;
+    font-size: 0.58rem;
+    color: $lab-muted;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: none;
+
+    @include respond-to(lg) { display: inline; }
+  }
+
+  // ── Counter (top-right) ──
+  &__showcase-counter {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    z-index: 10;
+
+    @include respond-to(md) {
+      top: 8%;
+      right: 6%;
+    }
+  }
+
+  &__showcase-counter-current {
+    font-family: $font-heading;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: $font-weight-black;
+    color: $lab-dark;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  &__showcase-counter-sep {
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    color: $lab-muted;
+    margin: 0 2px;
+  }
+
+  &__showcase-counter-total {
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    color: $lab-muted;
+    letter-spacing: 0.02em;
+  }
+
+  // ── Card stack ──
+  &__showcase-stack {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 75vh;
+    min-height: 320px;
+    max-height: calc(100vh - 100px);
+
+    @include respond-to(md) {
+      height: 68vh;
+      min-height: 460px;
+      max-height: none;
+    }
+  }
+
+  &__showcase-card {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: $spacing-md;
+    align-items: start;
+    align-content: center;
+    will-change: transform, opacity;
+    overflow: hidden;
+    padding-top: 48px;
+
+    @include respond-to(md) {
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: none;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      align-content: normal;
+      overflow: visible;
+      padding-top: 0;
+    }
+  }
+
+  // ── Media (image) ──
+  &__showcase-media {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    max-height: 38vh;
+    will-change: transform, opacity;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.08),
+      0 0 0 1px $lab-border;
+
+    @include respond-to(md) {
+      border-radius: 22px;
+      aspect-ratio: 4 / 3;
+      max-height: none;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.1),
+        0 0 0 1px $lab-border;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) contrast(1.05) saturate(1.1);
+    }
+  }
+
+  &__showcase-media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba($lab-dark, 0.15) 100%);
+    pointer-events: none;
+  }
+
+  &__showcase-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: $font-mono;
+    font-size: 0.55rem;
+    font-weight: $font-weight-bold;
+    color: $lab-accent;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 2;
+
+    @include respond-to(md) {
+      top: 18px;
+      left: 18px;
+      font-size: 0.6rem;
+      padding: 5px 14px;
+    }
+  }
+
+  // ── Content (info) ──
+  &__showcase-content {
+    will-change: transform, opacity;
+    padding: 0 $spacing-xs;
+    overflow: hidden;
+
+    @include respond-to(md) {
+      padding: 0;
+      overflow: visible;
+    }
+
+    h3 {
+      font-family: $font-heading;
+      font-size: clamp(1.1rem, 2.5vw, 2.1rem);
+      font-weight: $font-weight-bold;
+      color: $lab-dark;
+      margin-bottom: $spacing-xs;
+      letter-spacing: -0.02em;
+      padding-left: 14px;
+      position: relative;
+
+      @include respond-to(md) {
+        margin-bottom: $spacing-md;
+        padding-left: 20px;
+        font-size: clamp(1.2rem, 2.5vw, 2.1rem);
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 3px;
+        height: calc(100% - 8px);
+        background: linear-gradient(180deg, $lab-accent, $lab-accent-lt);
+        border-radius: 2px;
+
+        @include respond-to(md) { width: 4px; }
+      }
+    }
+
+    p {
+      font-size: $font-size-xs;
+      color: $lab-muted;
+      line-height: 1.7;
+      max-width: 440px;
+
+      @include respond-to(md) {
+        font-size: $font-size-base;
+        line-height: 1.8;
+      }
+    }
+  }
+
+  &__showcase-stat {
+    margin-bottom: $spacing-sm;
+
+    @include respond-to(md) { margin-bottom: $spacing-lg; }
+  }
+
+  &__showcase-stat-num {
+    display: block;
+    font-family: $font-heading;
+    font-size: clamp(1.8rem, 5vw, 4rem);
+    font-weight: $font-weight-black;
+    color: $lab-dark;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  &__showcase-stat-label {
+    font-family: $font-mono;
+    font-size: 0.6rem;
+    color: $lab-muted;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+
+    @include respond-to(md) {
+      font-size: 0.65rem;
+      margin-top: 4px;
+    }
+  }
+
+  &__showcase-line {
+    width: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, $lab-accent, $lab-accent-lt);
+    border-radius: 1px;
+    margin-top: $spacing-sm;
+
+    @include respond-to(md) {
+      width: 40px;
+      margin-top: $spacing-lg;
+    }
+  }
+
+  // ── Progress bar (bottom) ──
+  &__showcase-progress {
+    position: absolute;
+    bottom: 3%;
+    left: $spacing-md;
+    right: $spacing-md;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 1px;
+    overflow: hidden;
+    z-index: 10;
+
+    @include respond-to(md) {
+      bottom: 6%;
+      left: 8%;
+      right: 8%;
+    }
+  }
+
+  &__showcase-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $lab-accent, $lab-accent-lt);
+    border-radius: 1px;
+    transform-origin: left;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  // ── Dark overlay (activates on 4th card) ──
+  &__showcase-dark {
+    position: absolute;
+    inset: 0;
+    background: #0a0a08;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    will-change: opacity;
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // EQUIPMENT — split layout: cards left, DNA helix right
+  // ═══════════════════════════════════════════════════════════
+  &__eq {
+    position: relative;
+    z-index: 5;
+    background: transparent;
+    min-height: 100vh;
+  }
+
+  // eq-three styles are in .dark-zone (main.scss)
+
+  &__eq-split {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px $spacing-md;
+
+    @include respond-to(md) {
+      flex-direction: row;
+      padding: clamp(60px, 8vh, 100px) 6%;
+    }
+  }
+
+  &__eq-left {
+    flex: 0 0 100%;
+    max-width: 100%;
+
+    @include respond-to(md) {
+      flex: 0 0 50%;
+      max-width: 540px;
+    }
+  }
+
+  &__eq-right {
+    flex: 1;
+    display: none;
+    // This side is empty — the canvas behind shows the DNA helix here
+
+    @include respond-to(md) { display: block; }
+  }
+
+  &__eq-tag {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $lab-accent-lt;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    margin-bottom: $spacing-lg;
+    position: relative;
+    padding-left: 24px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 14px; height: 1px;
+      background: $lab-accent;
+    }
+  }
+
+  &__eq-title {
+    font-family: $font-heading;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: $font-weight-black;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(2rem, 4vh, 3rem);
+
+    span {
+      color: transparent;
+      background: linear-gradient(135deg, $lab-accent, $lab-accent-lt, #F59E0B);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__eq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__eq-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px;
+    border-radius: 12px;
+
+    @include respond-to(sm) { gap: 14px; padding: 16px 20px; }
+    border: 1px solid rgba($lab-accent, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(4px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: default;
+    will-change: transform, opacity;
+
+    &:hover {
+      background: rgba($lab-accent, 0.06);
+      border-color: rgba($lab-accent, 0.2);
+      transform: translateX(8px);
+      box-shadow: 0 4px 30px rgba($lab-accent, 0.08);
+
+      .lab__eq-card-dot {
+        box-shadow: 0 0 12px rgba($lab-accent, 0.8), 0 0 24px rgba($lab-accent, 0.3);
+        transform: scale(1.3);
+      }
+      .lab__eq-card-name { color: #fff; }
+    }
+  }
+
+  &__eq-card-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: $lab-accent;
+    box-shadow: 0 0 8px rgba($lab-accent, 0.5);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  &__eq-card-cat {
+    font-family: $font-mono;
+    font-size: 0.5rem;
+    color: rgba($lab-accent, 0.7);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 70px;
+    flex-shrink: 0;
+
+    @include respond-to(sm) {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      min-width: 90px;
+    }
+  }
+
+  &__eq-card-name {
+    font-family: $font-heading;
+    font-size: 0.95rem;
+    font-weight: $font-weight-bold;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // FINALE — dark closing section with particles
+  // ═══════════════════════════════════════════════════════════
+  &__finale {
+    position: relative;
+    background: #0a0a08;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-3xl $spacing-md;
+    overflow: hidden;
+
+    @include respond-to(md) { padding: $spacing-5xl $spacing-lg; }
+  }
+
+  &__finale-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__finale-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 700px;
+  }
+
+  &__finale-tag {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $lab-accent-lt;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    margin-bottom: $spacing-lg;
+    position: relative;
+    padding: 0 28px;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 1px;
+      background: $lab-accent;
+    }
+    &::before { left: 0; }
+    &::after { right: 0; }
+  }
+
+  &__finale-title {
+    font-family: $font-heading;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: $font-weight-black;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: $spacing-xl;
+
+    span {
+      color: transparent;
+      background: linear-gradient(135deg, $lab-accent, $lab-accent-lt, #F59E0B);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__finale-desc {
+    font-size: $font-size-base;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.8;
+    margin-bottom: $spacing-2xl;
+    @include respond-to(md) { font-size: $font-size-lg; }
+  }
+
+  &__finale-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: 14px 32px;
+
+    @include respond-to(sm) { padding: 16px 44px; }
+    font-family: $font-primary;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: #0a0a08;
+    background: linear-gradient(135deg, $lab-accent-lt, #F59E0B);
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 30px rgba($lab-accent, 0.3);
+    position: relative;
+    overflow: hidden;
+
+    span, svg { position: relative; z-index: 1; }
+    svg { transition: transform 0.3s; }
+
+    &:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 50px rgba($lab-accent, 0.45);
+      svg { transform: translateX(4px); }
+    }
+  }
+}
+
+@keyframes lab-dot-float {
+  0%, 100% { top: 30%; }
+  50% { top: 70%; }
+}

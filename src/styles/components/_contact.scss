@@ -1,0 +1,193 @@
+@use 'abstracts' as *;
+
+$ct-dark: #0a0a08;
+$ct-accent: #D97706;
+$ct-accent-lt: #F59E0B;
+
+.contact {
+  position: relative;
+  background: transparent;
+  padding: clamp(60px, 10vh, 140px) $spacing-md;
+  overflow: hidden;
+
+  @include respond-to(sm) { padding: clamp(60px, 10vh, 140px) $spacing-xl; }
+  @include respond-to(md) { padding: clamp(80px, 12vh, 140px) 6%; }
+
+  &__inner {
+    position: relative;
+    z-index: 5;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+
+    @include respond-to(md) {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+
+  // ── Left: CTA ──
+  &__tag {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $ct-accent;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    margin-bottom: $spacing-lg;
+    position: relative;
+    padding-left: 24px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      width: 14px; height: 1px;
+      background: $ct-accent;
+    }
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: clamp(1.75rem, 4.5vw, 3.2rem);
+    font-weight: $font-weight-black;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: $spacing-lg;
+
+    @include respond-to(md) { margin-bottom: $spacing-xl; }
+
+    span {
+      color: transparent;
+      background: linear-gradient(135deg, $ct-accent, $ct-accent-lt);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__desc {
+    font-size: clamp($font-size-sm, 2.5vw, $font-size-base);
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.8;
+    margin-bottom: $spacing-xl;
+    max-width: 400px;
+
+    @include respond-to(md) { margin-bottom: $spacing-2xl; }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 0.02em;
+
+    svg { color: $ct-accent; flex-shrink: 0; }
+
+    &:hover { color: #fff; }
+  }
+
+  // ── Right: Form ──
+  &__form {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    backdrop-filter: blur(8px);
+  }
+
+  &__form-row {
+    display: grid;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    @include respond-to(md) { grid-template-columns: 1fr 1fr; }
+  }
+
+  &__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: $spacing-md;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  &__form-label {
+    font-family: $font-mono;
+    font-size: 0.65rem;
+    font-weight: $font-weight-semibold;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__form-input,
+  &__form-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: #fff;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    transition: border-color 0.3s, box-shadow 0.3s;
+
+    &::placeholder { color: rgba(255, 255, 255, 0.2); }
+
+    &:focus {
+      outline: none;
+      border-color: rgba($ct-accent, 0.5);
+      box-shadow: 0 0 0 3px rgba($ct-accent, 0.08);
+    }
+  }
+
+  &__form-textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  &__form-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    margin-top: $spacing-md;
+
+    @include respond-to(sm) { padding: 16px; margin-top: $spacing-lg; }
+    font-family: $font-primary;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $ct-dark;
+    background: linear-gradient(135deg, $ct-accent-lt, $ct-accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 24px rgba($ct-accent, 0.25);
+
+    svg { transition: transform 0.3s; }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba($ct-accent, 0.4);
+      svg { transform: translateX(4px); }
+    }
+  }
+}

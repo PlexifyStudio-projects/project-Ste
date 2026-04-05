@@ -1,0 +1,390 @@
+@use '../abstracts' as *;
+
+// ============================================================
+// HEADER — Genesis DNA Lab · Biotech Navigation
+// ============================================================
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: $z-index-header;
+  padding: $spacing-sm 0;
+  background: rgba($color-dark, 0.25);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid rgba($color-primary, 0.05);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($color-primary, 0.12), transparent);
+    transition: opacity 0.4s ease;
+  }
+
+  &--scrolled {
+    padding: $spacing-2xs 0;
+    background: rgba($color-dark, 0.55);
+    backdrop-filter: blur(24px) saturate(1.5);
+    border-bottom: 1px solid rgba($color-primary, 0.08);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+
+    &::after { opacity: 0; }
+  }
+
+  // ── Light mode — over white/light sections ──
+  &--light {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+    &::after {
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.06), transparent);
+    }
+
+    &.header--scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(28px) saturate(1.5);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .header__logo-name { color: #1a1715; }
+    .header__logo-tag { color: #7a7570; opacity: 0.8; }
+    .header__logo-icon-wrap { filter: drop-shadow(0 0 6px rgba(#B45309, 0.25)); }
+
+    .header__link-icon { color: #5a5550; }
+    .header__link-label { color: #7a7570; }
+    .header__link:hover {
+      background: rgba(0, 0, 0, 0.04);
+      .header__link-icon { color: #B45309; }
+      .header__link-label { color: #1a1715; opacity: 1; }
+    }
+    .header__link-glow { background: #B45309; box-shadow: 0 0 8px rgba(#B45309, 0.4); }
+
+    .header__cta {
+      color: #fff;
+      background: linear-gradient(135deg, #B45309, #D97706);
+      box-shadow: 0 4px 16px rgba(#B45309, 0.2);
+    }
+
+    .header__menu-toggle {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+    .header__menu-icon,
+    .header__menu-icon::before,
+    .header__menu-icon::after { background: #1a1715; }
+  }
+
+  &__container {
+    @include container;
+    @include flex-between;
+  }
+
+  // ── Logo ──────────────────────────────────────────────────
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  &__logo-icon-wrap {
+    will-change: transform;
+    filter: drop-shadow(0 0 8px rgba($color-primary, 0.35));
+  }
+
+  &__logo-svg {
+    width: 38px;
+    height: 38px;
+
+    @include respond-to(md) {
+      width: 42px;
+      height: 42px;
+    }
+  }
+
+  &__logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1;
+  }
+
+  &__logo-name {
+    font-family: $font-heading;
+    font-size: 1.05rem;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    letter-spacing: 0.18em;
+    transition: color 0.5s ease;
+
+    @include respond-to(md) {
+      font-size: 1.15rem;
+    }
+  }
+
+  &__logo-tag {
+    font-family: $font-mono;
+    font-size: 0.5rem;
+    font-weight: $font-weight-regular;
+    letter-spacing: 0.3em;
+    color: $color-primary-light;
+    opacity: 0.6;
+    transition: color 0.5s ease, opacity 0.5s ease;
+
+    @include respond-to(md) {
+      font-size: 0.55rem;
+    }
+  }
+
+  // ── Desktop Nav ───────────────────────────────────────────
+  &__nav {
+    display: none;
+
+    @include respond-to(md) {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    @include respond-to(lg) {
+      gap: 4px;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 14px;
+    border-radius: $border-radius-md;
+    text-decoration: none;
+    cursor: pointer;
+    will-change: transform;
+    transition: background 0.25s ease;
+
+    @include respond-to(lg) {
+      padding: 8px 18px;
+    }
+
+    &:hover {
+      background: rgba($color-primary, 0.06);
+
+      .header__link-icon {
+        color: $color-primary-light;
+        filter: drop-shadow(0 0 6px rgba($color-primary, 0.5));
+      }
+
+      .header__link-label {
+        color: $color-white;
+        opacity: 1;
+      }
+
+      .header__link-glow {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+
+  &__link-icon {
+    width: 20px;
+    height: 20px;
+    color: $color-gray-400;
+    transition: color 0.4s ease, filter 0.3s ease;
+    will-change: transform;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @include respond-to(lg) {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__link-label {
+    font-family: $font-primary;
+    font-size: 0.6rem;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-gray-400;
+    opacity: 0.6;
+    transition: color 0.4s ease, opacity 0.4s ease;
+
+    @include respond-to(lg) {
+      font-size: 0.65rem;
+    }
+  }
+
+  &__link-glow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 4px;
+    height: 4px;
+    background: $color-primary-light;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 8px $color-primary, 0 0 16px rgba($color-primary, 0.3);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  // ── CTA ───────────────────────────────────────────────────
+  &__cta {
+    display: none;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: 10px 28px;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-dark;
+    background: linear-gradient(135deg, $color-primary-light, $color-accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 0.03em;
+
+    @include respond-to(md) {
+      display: inline-flex;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, $color-accent, $color-primary-light);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    span, svg { position: relative; z-index: 1; }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba($color-primary, 0.35);
+      &::before { opacity: 1; }
+      .header__cta-icon { transform: translateX(3px); }
+    }
+  }
+
+  &__cta-icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  // ── Mobile Toggle ─────────────────────────────────────────
+  &__menu-toggle {
+    @include flex-center;
+    width: 42px;
+    height: 42px;
+    background: rgba($color-white, 0.03);
+    border: 1px solid rgba($color-white, 0.08);
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($color-primary, 0.08);
+      border-color: rgba($color-primary, 0.25);
+    }
+
+    @include respond-to(md) { display: none; }
+  }
+
+  &__menu-icon {
+    width: 20px;
+    height: 2px;
+    background: $color-white;
+    position: relative;
+    transition: background $transition-fast;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: $color-white;
+      transition: transform $transition-base;
+    }
+    &::before { top: -7px; }
+    &::after { bottom: -7px; }
+
+    &--open {
+      background: transparent;
+      &::before { transform: rotate(45deg) translate(5px, 5px); }
+      &::after { transform: rotate(-45deg) translate(5px, -5px); }
+    }
+  }
+
+  // ── Mobile Nav ────────────────────────────────────────────
+  &__mobile-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: $z-index-header;
+    background: rgba($color-dark, 0.97);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba($color-primary, 0.08);
+    padding: $spacing-md $spacing-lg $spacing-xl;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    @include respond-to(md) { display: none !important; }
+    &--open { clip-path: inset(0 0 0% 0); }
+  }
+
+  &__mobile-link {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-md $spacing-sm;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    color: $color-gray-300;
+    text-decoration: none;
+    border-bottom: 1px solid rgba($color-white, 0.03);
+    transition: all 0.25s ease;
+
+    &:hover {
+      color: $color-primary-light;
+      padding-left: $spacing-md;
+    }
+    &:last-child { border-bottom: none; }
+  }
+
+  &__mobile-icon {
+    width: 22px;
+    height: 22px;
+    color: $color-primary-light;
+    opacity: 0.7;
+    flex-shrink: 0;
+    svg { width: 100%; height: 100%; }
+  }
+}
